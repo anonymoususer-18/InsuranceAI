@@ -1,0 +1,134 @@
+# Full InsureHub stack in containers:  docker compose up --build
+# UI: http://localhost:3000   API gateway: http://localhost:8080
+# Each microservice keeps its own SQLite database in its own named volume (database-per-service).
+name: insurehub
+
+x-python-service: &python-service
+  restart: unless-stopped
+  environment: &common-env
+    ENVIRONMENT: ${ENVIRONMENT:-local}
+    JWT_SECRET: ${JWT_SECRET:-dev-only-change-me-jwt-secret-at-least-32-chars}
+    INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-dev-only-change-me-internal-token}
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+services:
+  auth-service:
+    <<: *python-service
+    build: { context: ., dockerfile: services/auth-service/Dockerfile }
+    environment:
+      <<: *common-env
+      DATABASE_URL: sqlite:////srv/data/auth.db
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-dev-only-Admin@12345}
+    volumes: [auth_data:/srv/data]
+
+  catalog-service:
+    <<: *python-service
+    build: { context: ., dockerfile: services/catalog-service/Dockerfile }
+    environment:
+      <<: *common-env
+      DATABASE_URL: sqlite:////srv/data/catalog.db
+    volumes: [catalog_data:/srv/data]
+
+  quote-service:
+    <<: *python-service
+    build: { context: ., dockerfile: services/quote-service/Dockerfile }
+    environment:
+      <<: *common-env
+      DATABASE_URL: sqlite:////srv/data/quote.db
+      CATALOG_SERVICE_URL: http://catalog-service:8002
+    volumes: [quote_data:/srv/data]
+    depends_on:
+      catalog-service: { condition: service_healthy }
+
+  policy-service:
+    <<: *python-service
+    build: { context: ., dockerfile: services/policy-service/Dockerfile }
+    environment:
+      <<: *common-env
+      DATABASE_URL: sqlite:////srv/data/policy.db
+      QUOTE_SERVICE_URL: http://quote-service:8003
+    volumes: [policy_data:/srv/data]
+    depends_on:
+      quote-service: { condition: service_healthy }
+
+  payment-service:
+    <<: *python-service
+    build: { context: ., dockerfile: services/payment-service/Dockerfile }
+    environment:
+      <<: *common-env
+      DATABASE_URL: sqlite:////srv/data/payment.db
+      POLICY_SERVICE_URL: http://policy-service:8004
+    volumes: [payment_data:/srv/data]
+    depends_on:
+      policy-service: { condition: service_healthy }
+
+  claims-service:
+    <<: *python-service
+    build: { context: ., dockerfile: services/claims-service/Dockerfile }
+    environment:
+      <<: *common-env
+      DATABASE_URL: sqlite:////srv/data/claims.db
+      POLICY_SERVICE_URL: http://policy-service:8004
+    volumes: [claims_data:/srv/data]
+    depends_on:
+      policy-service: { condition: service_healthy }
+
+  advisor-service:
+    <<: *python-service
+    build: { context: ., dockerfile: services/advisor-service/Dockerfile }
+    environment:
+      <<: *common-env
+      DATABASE_URL: sqlite:////srv/data/advisor.db
+      CATALOG_SERVICE_URL: http://catalog-service:8002
+      QUOTE_SERVICE_URL: http://quote-service:8003
+      POLICY_SERVICE_URL: http://policy-service:8004
+      CLAIMS_SERVICE_URL: http://claims-service:8006
+      # Set ANTHROPIC_API_KEY in your shell or .env to enable Claude; empty = offline engine.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-opus-5-5}
+    volumes: [advisor_data:/srv/data]
+    depends_on:
+      catalog-service: { condition: service_healthy }
+      quote-service: { condition: service_healthy }
+      policy-service: { condition: service_healthy }
+      claims-service: { condition: service_healthy }
+
+  gateway:
+    build: { context: ., dockerfile: gateway/Dockerfile }
+    restart: unless-stopped
+    environment:
+      GATEWAY_PORT: 8080
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      TRUST_PROXY: "true"
+      AUTH_SERVICE_URL: http://auth-service:8001
+      CATALOG_SERVICE_URL: http://catalog-service:8002
+      QUOTE_SERVICE_URL: http://quote-service:8003
+      POLICY_SERVICE_URL: http://policy-service:8004
+      PAYMENT_SERVICE_URL: http://payment-service:8005
+      CLAIMS_SERVICE_URL: http://claims-service:8006
+      ADVISOR_SERVICE_URL: http://advisor-service:8007
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      auth-service: { condition: service_healthy }
+      catalog-service: { condition: service_healthy }
+      quote-service: { condition: service_healthy }
+      policy-service: { condition: service_healthy }
+      payment-service: { condition: service_healthy }
+      claims-service: { condition: service_healthy }
+      advisor-service: { condition: service_healthy }
+
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:8080"]
+    depends_on: [gateway]
+
+volumes:
+  auth_data:
+  catalog_data:
+  quote_data:
+  policy_data:
+  payment_data:
+  claims_data:
+  advisor_data:

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insurehub-common"
+version = "1.0.0"
+description = "Infrastructure helpers shared by InsureHub microservices (no domain logic)"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.118",
+  "pydantic>=2.12",
+  "pydantic-settings>=2.10",
+  "pyjwt>=2.10",
+  "httpx>=0.28",
+  "sqlalchemy>=2.0.43",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["insurehub_common*"]

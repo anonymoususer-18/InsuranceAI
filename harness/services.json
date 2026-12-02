@@ -1,0 +1,14 @@
+{
+  "$comment": "Single source of truth for microservices. arch_check.py, dev.mjs and verify.mjs read this file.",
+  "python_services": [
+    { "name": "auth-service",    "port": 8001, "prefix": "/api/auth",     "env": "AUTH_SERVICE_URL",    "depends_on": [] },
+    { "name": "catalog-service", "port": 8002, "prefix": "/api/catalog",  "env": "CATALOG_SERVICE_URL", "depends_on": [] },
+    { "name": "quote-service",   "port": 8003, "prefix": "/api/quotes",   "env": "QUOTE_SERVICE_URL",   "depends_on": ["catalog-service"] },
+    { "name": "policy-service",  "port": 8004, "prefix": "/api/policies", "env": "POLICY_SERVICE_URL",  "depends_on": ["quote-service"] },
+    { "name": "payment-service", "port": 8005, "prefix": "/api/payments", "env": "PAYMENT_SERVICE_URL", "depends_on": ["policy-service"] },
+    { "name": "claims-service",  "port": 8006, "prefix": "/api/claims",   "env": "CLAIMS_SERVICE_URL",  "depends_on": ["policy-service"] },
+    { "name": "advisor-service", "port": 8007, "prefix": "/api/advisor",  "env": "ADVISOR_SERVICE_URL", "depends_on": ["catalog-service", "quote-service", "policy-service", "claims-service"] }
+  ],
+  "gateway": { "name": "gateway", "port": 8080 },
+  "frontend": { "name": "frontend", "port": 5173 }
+}

@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} # scan step is skipped when the secret is absent
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Sonar needs history for new-code detection
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Setup
+        run: npm run setup
+      - name: Verify (lint, architecture, tests + coverage, build, security audits)
+        run: npm run verify
+      - name: End-to-end smoke test against the running stack
+        run: |
+          node harness/dev.mjs --no-frontend > dev.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:8080/api/health && break; sleep 2; done
+          npm run smoke
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            reports/
+            dev.log
+            services/*/coverage.xml
+            shared/python/coverage.xml
+            gateway/coverage/lcov.info
+            frontend/coverage/lcov.info
+      - name: SonarQube scan
+        if: ${{ env.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

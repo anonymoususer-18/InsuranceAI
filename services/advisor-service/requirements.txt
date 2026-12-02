@@ -1,0 +1,10 @@
+fastapi>=0.118
+uvicorn[standard]>=0.37
+sqlalchemy>=2.0.43
+pydantic>=2.12
+pydantic-settings>=2.10
+pyjwt>=2.10
+httpx>=0.28
+anthropic>=2.15
+numpy>=2.2
+fastembed>=0.7

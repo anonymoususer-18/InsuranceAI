@@ -1,0 +1,32 @@
+[project]
+name = "insurehub-workspace"
+version = "1.0.0"
+description = "Workspace-level tooling config for the InsureHub Python microservices"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["frontend", "gateway", "node_modules", ".venv", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF", "PT", "N"]
+ignore = [
+  "B008",   # FastAPI Depends() in defaults is idiomatic
+  "RUF012", # SQLAlchemy/Pydantic class-level mutable defaults
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106", "S107", "PT011"]
+"harness/**" = ["S603", "S607"]
+".claude/hooks/**" = ["S603", "S607"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "insurehub_common"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+filterwarnings = ["ignore:Using .httpx. with .starlette.testclient.:Warning"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "frontend", "gateway", "node_modules"]

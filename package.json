@@ -1,0 +1,25 @@
+{
+  "name": "insurehub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "InsureHub insurance marketplace: 6 FastAPI microservices + Node gateway + React SPA",
+  "workspaces": [
+    "gateway",
+    "frontend"
+  ],
+  "scripts": {
+    "setup": "node harness/setup.mjs",
+    "dev": "node harness/dev.mjs",
+    "dev:backend": "node harness/dev.mjs --no-frontend",
+    "verify": "node harness/verify.mjs",
+    "verify:quick": "node harness/verify.mjs --quick",
+    "arch": "node harness/verify.mjs --only arch",
+    "smoke": "node harness/smoke.mjs",
+    "sonar:up": "docker compose -f docker-compose.sonar.yml up -d",
+    "sonar:scan": "node harness/sonar.mjs",
+    "sonar:down": "docker compose -f docker-compose.sonar.yml down"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,47 @@
+{"q": "How long before my mother's diabetes is covered on the Lotus plan?", "doc": "health-plan-wordings", "section": "Lotus Complete Care (Lotus Health Cover) > Waiting periods"}
+{"q": "Which health plan lets me pick any hospital room without deductions?", "doc": "health-plan-wordings", "section": "Family Shield Plus (Aegis Shield General) > Cover summary"}
+{"q": "What happens if I take an expensive room on Northstar Health Essential?", "doc": "health-plan-wordings", "section": "Room rent limit and proportionate deduction"}
+{"q": "Is there a co-pay for people above 60 on the Northstar plan?", "doc": "health-plan-wordings", "section": "Northstar Health Essential (Northstar Assurance) > Co-payment"}
+{"q": "Can my 70 year old father get health cover?", "doc": "health-plan-wordings", "section": "Harbor Senior Secure (Harbor Mutual) > Cover summary"}
+{"q": "Does any plan pay for treatment at home when hospital beds are full?", "doc": "health-plan-wordings", "section": "Domiciliary care and co-payment"}
+{"q": "Is Ayurveda treatment reimbursed?", "doc": "health-plan-wordings", "section": "Restore, AYUSH and no-claim bonus"}
+{"q": "What is the difference between cashless and reimbursement?", "doc": "health-insurance-guide", "section": "Cashless and reimbursement claims"}
+{"q": "Can I switch my health insurer without losing waiting period credit?", "doc": "health-insurance-guide", "section": "Portability"}
+{"q": "Which papers do I submit after a hospital stay?", "doc": "health-insurance-guide", "section": "Documents for a health claim"}
+{"q": "What does proportionate deduction mean?", "doc": "health-insurance-guide", "section": "Room rent limits and proportionate deduction"}
+{"q": "Does term insurance pay anything back if I survive?", "doc": "life-plan-wordings", "section": "Return of premium"}
+{"q": "Can my husband and I be covered on a single term policy?", "doc": "life-plan-wordings", "section": "Northstar Life Secure (Northstar Assurance) > Cover summary"}
+{"q": "Can my family receive the payout monthly instead of a lump sum?", "doc": "life-plan-wordings", "section": "Monthly income payout"}
+{"q": "Do I need a medical test for Harbor iProtect?", "doc": "life-plan-wordings", "section": "Harbor iProtect (Harbor Mutual) > Cover summary"}
+{"q": "How big a life cover should I take compared to my salary?", "doc": "term-insurance-guide", "section": "How much cover to buy"}
+{"q": "Is a death by suicide covered?", "doc": "term-insurance-guide", "section": "Suicide exclusion"}
+{"q": "After how many years can the insurer no longer reject for non-disclosure?", "doc": "term-insurance-guide", "section": "Section 45 and the three-year rule"}
+{"q": "How do I protect the policy payout from creditors?", "doc": "term-insurance-guide", "section": "Nominee and MWPA"}
+{"q": "Is engine damage from a flooded road covered?", "doc": "motor-plan-wordings", "section": "Engine protect and pay-as-you-drive"}
+{"q": "What does roadside assistance include?", "doc": "motor-plan-wordings", "section": "Aegis Car Secure (Aegis Shield General) > Cover summary"}
+{"q": "If my car is stolen will I get the invoice price?", "doc": "motor-plan-wordings", "section": "Return to invoice"}
+{"q": "Can I claim once without losing my bonus?", "doc": "motor-plan-wordings", "section": "NCB protection"}
+{"q": "How is the insured declared value calculated?", "doc": "motor-insurance-guide", "section": "IDV"}
+{"q": "How much no claim bonus after five years?", "doc": "motor-insurance-guide", "section": "No-claim bonus"}
+{"q": "Will my claim be rejected if I was driving drunk?", "doc": "motor-insurance-guide", "section": "Exclusions"}
+{"q": "What cover do I need for a Schengen visa?", "doc": "travel-insurance-guide", "section": "Schengen visa requirement"}
+{"q": "My flight was delayed 8 hours, what do I get?", "doc": "travel-plan-wordings", "section": "Flight delay and baggage loss"}
+{"q": "Is my heart condition covered while travelling abroad?", "doc": "travel-plan-wordings", "section": "Pre-existing conditions abroad"}
+{"q": "How much tax can I save on health insurance for my senior citizen parents?", "doc": "tax-benefits", "section": "Section 80D: health insurance"}
+{"q": "Is term insurance premium deductible from income tax?", "doc": "tax-benefits", "section": "Section 80C: life insurance"}
+{"q": "Can I cancel a policy I just bought?", "doc": "insurehub-policies", "section": "Free-look period and cancellation"}
+{"q": "How long is a quote valid?", "doc": "insurehub-policies", "section": "Quotes"}
+{"q": "Does InsureHub store my card number?", "doc": "insurehub-policies", "section": "Payments and card safety"}
+{"q": "Why was less money approved than I claimed?", "doc": "claims-guide", "section": "Approved amount"}
+{"q": "Can I withdraw a claim after it is under review?", "doc": "claims-guide", "section": "Claim statuses"}
+{"q": "What does claim settlement ratio mean?", "doc": "glossary", "section": "Claim settlement ratio"}
+{"q": "80D limit senior citizen", "doc": "tax-benefits", "section": "Section 80D: health insurance", "kind": "keyword"}
+{"q": "MWPA", "doc": "term-insurance-guide", "section": "Nominee and MWPA", "kind": "keyword"}
+{"q": "section 45", "doc": "term-insurance-guide", "section": "Section 45 and the three-year rule", "kind": "keyword"}
+{"q": "IDV depreciation table", "doc": "motor-insurance-guide", "section": "IDV", "kind": "keyword"}
+{"q": "Harbor iProtect spouse", "doc": "life-plan-wordings", "section": "Spouse cover and tax benefits", "kind": "keyword"}
+{"q": "Aegis Travel Easy baggage", "doc": "travel-plan-wordings", "section": "Flight delay and baggage loss", "kind": "keyword"}
+{"q": "Summit Motor Shield key replacement", "doc": "motor-plan-wordings", "section": "Consumables and key replacement", "kind": "keyword"}
+{"q": "Family Shield Plus waiting period", "doc": "health-plan-wordings", "section": "Family Shield Plus (Aegis Shield General) > Waiting periods", "kind": "keyword"}
+{"q": "10(10D) maturity", "doc": "tax-benefits", "section": "Section 10(10D): tax-free payouts", "kind": "keyword"}
+{"q": "property irregularity report", "doc": "travel-insurance-guide", "section": "Making a travel claim", "kind": "keyword"}

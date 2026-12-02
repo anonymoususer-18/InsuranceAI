@@ -1,0 +1,30 @@
+# Local SonarQube Community for static analysis + security review.
+#   npm run sonar:up     -> start (first boot takes ~1-2 min)
+#   npm run sonar:scan   -> run tests w/ coverage, scan, print quality gate + vulnerabilities
+#   npm run sonar:down   -> stop (data persists in named volumes)
+name: insurehub-sonar
+
+services:
+  sonarqube:
+    image: sonarqube:community
+    container_name: insurehub-sonarqube
+    ports:
+      - "127.0.0.1:9000:9000"
+    environment:
+      # Docker Desktop/WSL2 ships vm.max_map_count=65530; skip ES bootstrap checks for local use.
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9000/api/system/status | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:
